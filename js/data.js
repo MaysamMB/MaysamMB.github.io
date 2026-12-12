@@ -149,7 +149,21 @@ window.PROJECTS = [
       { src: "assets/img/ostas-admin-hours.webp", alt: "Admin dashboard: weekly working hours for each doctor and closures that block new bookings", w: 1000, h: 771, wide: true },
       { src: "assets/img/ostas-admin-service.webp", alt: "Admin dashboard: editing a service with its duration and price for each doctor", w: 1000, h: 928, wide: true }
     ],
-    imageCaption: "Screenshots use made-up doctor and patient names and numbers.",
+    tour: {
+      caption: "Screenshots use made-up doctor and patient names and numbers.",
+      tracks: [
+        { id: "patient", label: "Patient", device: "phone", fit: "top", bg: "#FCF6F1", steps: [
+          { src: "assets/img/ostas-booking-time.webp", w: 390, h: 910, alt: "Booking step 3 on a phone: pick a day and a free time, with a booking summary below", title: "Pick a day and a time", text: "After choosing a section, a service and a doctor, the patient picks a day and one of the doctor's free times. A summary of the booking follows them down the page." },
+          { src: "assets/img/ostas-booking-details.webp", w: 390, h: 1100, alt: "Booking step 4: name and WhatsApp number with validation and spam protection", title: "Their details, checked", text: "The name and WhatsApp number are checked as they type, and Turnstile spam protection runs before the booking can be sent." },
+          { src: "assets/img/ostas-booking-success.webp", w: 390, h: 750, alt: "Booking confirmation with a unique reference number and a button to send the details by WhatsApp", title: "Saved, with a reference number", text: "The booking is saved with a unique reference number and waits for the clinic to confirm it. One tap sends the details to the clinic on WhatsApp." }
+        ] },
+        { id: "admin", label: "Clinic admin", device: "browser", fit: "top", bg: "#FCF6F1", address: "ostas-clinic.maysammbaradeah.workers.dev", steps: [
+          { src: "assets/img/ostas-admin-appointments.webp", w: 1000, h: 660, alt: "Admin dashboard: appointments with filters, status badges and a details panel to confirm or cancel", title: "Every appointment in one place", text: "Filters, status badges and a details panel where the clinic confirms or cancels a booking." },
+          { src: "assets/img/ostas-admin-hours.webp", w: 1000, h: 771, alt: "Admin dashboard: weekly working hours for each doctor and closures that block new bookings", title: "Working hours and closures", text: "Weekly hours for each doctor, plus closures that block new bookings on those days." },
+          { src: "assets/img/ostas-admin-service.webp", w: 1000, h: 928, alt: "Admin dashboard: editing a service with its duration and price for each doctor", title: "Services and prices", text: "Each service has its own length and a price for each doctor." }
+        ] }
+      ]
+    },
     confirm: ""
   },
 

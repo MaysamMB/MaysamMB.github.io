@@ -125,7 +125,7 @@
     <div class="tour-tabs" role="tablist" aria-label="Choose whose side of the app to see">${tour.tracks.map((tr, k) => `<button type="button" role="tab" id="tt-${tr.id}" aria-selected="${!k}" aria-controls="tour" data-track="${k}">${t(tr.label)}<small>${tr.steps.length}</small></button>`).join("")}</div>
     <div class="tour" id="tour" role="tabpanel">
       <div class="tour-stage">
-        <div class="phone" id="phone"><div class="screen" id="screen"></div><span class="notch" aria-hidden="true"></span></div>
+        <div class="phone" id="phone"><div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span id="baddr"></span></div><div class="screen" id="screen"></div><span class="notch" aria-hidden="true"></span></div>
         <div class="tour-ctrl">
           <button type="button" data-step="-1" aria-label="Previous screen">←</button>
           <span id="tour-count" aria-live="polite"></span>
@@ -145,6 +145,12 @@
       tr = k; at = 0;
       document.querySelectorAll(".tour-tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.track === k)));
       root.setAttribute("aria-labelledby", "tt-" + tour.tracks[k].id);
+      const T = tour.tracks[k], tall = Math.max(...T.steps.map((s) => s.h / s.w));
+      root.dataset.device = T.device || "phone";
+      root.classList.toggle("fit-top", T.fit === "top");
+      screen.style.background = T.bg || "";
+      $("phone").style.aspectRatio = T.device === "browser" ? `1 / ${tall.toFixed(3)}` : "";
+      $("baddr").textContent = T.address || "";
       screen.innerHTML = steps().map((s, i) => img(s, i ? "" : "on")).join("");
       list.innerHTML = steps().map((s, i) => `<li${i ? "" : ' class="on"'}><button type="button" data-i="${i}"${i ? "" : ' aria-current="step"'}><span class="n">${i + 1}</span><span class="tx"><b>${t(s.title)}</b><span class="d">${t(s.text)}</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>`).join("");
       show(0, 0, false);
@@ -155,14 +161,21 @@
       const imgs = screen.children;
       [...imgs].forEach((el, k) => {
         el.classList.remove("on", "from-l", "from-r");
+        el.style.removeProperty("--pan");
         el.toggleAttribute("aria-hidden", k !== i);
-        if (k === i) { if (dir && !calm) { el.classList.add(dir > 0 ? "from-r" : "from-l"); void el.offsetWidth; el.classList.remove("from-r", "from-l"); } el.classList.add("on"); el.loading = "eager"; }
+        if (k === i) { if (dir && !calm) { el.classList.add(dir > 0 ? "from-r" : "from-l"); void el.offsetWidth; el.classList.remove("from-r", "from-l"); } el.classList.add("on"); el.loading = "eager"; pan(el); }
       });
       if (imgs[(i + 1) % n]) imgs[(i + 1) % n].loading = "eager";
       [...list.children].forEach((li, k) => { li.classList.toggle("on", k === i); li.firstChild.toggleAttribute("aria-current", k === i); if (k === i) li.firstChild.setAttribute("aria-current", "step"); });
       at = i;
       count.textContent = `${i + 1} / ${n}`;
       count.setAttribute("aria-live", user ? "polite" : "off");
+    }
+    // A screenshot taller than the screen scrolls slowly to its end, like a visitor reading it
+    function pan(el) {
+      if (calm || !root.classList.contains("fit-top")) return;
+      const run = () => { const over = el.offsetHeight - screen.clientHeight; if (over > 4 && el.classList.contains("on")) el.style.setProperty("--pan", `-${over}px`); };
+      el.complete ? setTimeout(run, 60) : el.addEventListener("load", run, { once: true });
     }
     const go = (i, dir) => { stopped = true; play(); show(i, dir, true); };
     document.querySelectorAll(".tour-tabs [role=tab]").forEach((b) => b.addEventListener("click", () => { stopped = true; play(); loadTrack(+b.dataset.track); }));
