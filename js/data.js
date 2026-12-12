@@ -1,0 +1,471 @@
+/*
+  All site content lives in this file.
+  To add a project: copy one entry in PROJECTS, change its fields, save. Nothing else to edit.
+
+  Field guide for a project
+  - id:          short, lowercase, hyphens only. Its case study opens at  #case-<id>
+  - featured:    true shows a large card with a full case study; false shows it under "More projects"
+  - order:       lower numbers come first
+  - confirm:     text shown in a "To confirm" note while previewing; delete it once checked
+  - approval:    text shown when someone else (a company, a team) must agree before you publish
+  - images:      files in assets/img; give every image a real alt text
+  - Anything in [square brackets] is a placeholder for you to fill in.
+*/
+
+window.SITE = {
+  name: "Maysam Baradiya",
+  role: "Flutter & Frontend Developer",
+  location: "Palestine",
+  summary:
+    "Computer Science student at Hebron University. I build mobile and web apps with Flutter, Next.js, Firebase and Supabase, and I care about the parts that keep a project safe and reliable: security rules, tests and deployment.",
+  url: "https://maysammb.github.io/", // change if you deploy elsewhere
+  links: [
+    { label: "GitHub", url: "https://github.com/MaysamMB" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/maysam-baradiya-589757347" },
+    { label: "Email", url: "mailto:maysammbaradeah@gmail.com", text: "maysammbaradeah@gmail.com" },
+    { label: "CV (PDF)", url: "assets/Maysam_Baradiya_CV.pdf" },
+    { label: "Codeforces", url: "https://codeforces.com/profile/maysamMB" },
+    { label: "AtCoder", url: "https://atcoder.jp/users/MaysamMB" }
+  ],
+  // Lines marked confirm are shown in preview with a "To confirm" note.
+  about: [
+    "I'm a Computer Science student at Hebron University working toward a junior Flutter or frontend developer role.",
+    "From July to December 2026 I was a Flutter Developer Intern at Co.Te.De Technologies, working on a real team codebase with Riverpod and a Spring Boot backend.",
+    "My latest project is OSTAS Clinic, a booking and management system for a skincare clinic, built on Supabase with Row Level Security and a database rule that makes double booking impossible.",
+    "Before that, I led the backend, security, integration and deployment of Bousla, an AI-assisted learning platform my team built for Educathon 2026. That meant Firebase setup, security rules and their tests, Google sign-in, and getting every release out with the tests passing.",
+    "I also build React Native apps with Expo and responsive websites, and I use Claude Code as a development assistant, reviewing everything it writes before it goes in."
+  ]
+};
+
+window.SKILLS = [
+  { group: "Mobile", items: ["Flutter", "Dart", "Riverpod", "React Native (Expo)"] },
+  { group: "Web", items: ["Next.js", "JavaScript", "React", "Tailwind CSS", "HTML & CSS", "Arabic RTL layouts"] },
+  { group: "Backend & cloud", items: ["Firebase Auth", "Cloud Firestore", "Firestore security rules", "Firebase Hosting", "App Check", "Firebase AI Logic (Gemini)", "Supabase (PostgreSQL, RLS, Edge Functions)", "pg_cron", "Brevo", "Cloudflare", "REST APIs with Dio", "PHP & MySQL"] },
+  { group: "Quality & delivery", items: ["Automated tests", "Code review", "Merge conflict resolution", "GitHub Actions", "Git & GitHub"] },
+  { group: "AI", items: ["Gemini integration", "RAG basics", "Python", "Claude Code (AI-assisted development)"] }
+];
+
+window.EXPERIENCE = [
+  {
+    title: "Flutter Developer Intern",
+    org: "Co.Te.De Technologies",
+    dates: "Jul 2026 to 10 Dec 2026",
+    points: [
+      "Worked with a team on a real product's Flutter codebase, using Riverpod and a Spring Boot backend.",
+      "Built a to-do app with Riverpod, Dio and local storage at the start of the internship, deployed to GitHub Pages.",
+      "Flutter frontend developer on the Staff Permissions feature, using Riverpod 3 and Dio."
+    ]
+  }
+];
+
+window.EDUCATION = [
+  {
+    title: "BSc in Computer Science",
+    org: "Hebron University, Faculty of Technology",
+    dates: "Aug 2023 to present",
+    points: ["Specialization: Frontend Web & Mobile Development", "GPA 87.4, Dean's List for 4 semesters", "Graduation project: IoT network monitoring with graph neural networks (team project, in progress)"]
+  }
+];
+
+window.TRAINING = [
+  { title: "Front-End Web Developer", org: "SEF Academy", dates: "Jul 2025 to Apr 2026" },
+  { title: "Advanced Problem Solving", org: "Gaza Sky Geeks", dates: "Aug to Nov 2025" },
+  { title: "Flutter Mobile App Development", org: "Al-Raja Company", dates: "2025" },
+  { title: "AI Programming with Python and TensorFlow Nanodegree", org: "Udacity", dates: "Jun to Nov 2024" },
+  { title: "Intermediate Problem Solving", org: "Gaza Sky Geeks", dates: "Jun to Oct 2024" }
+];
+
+window.ACHIEVEMENTS = [
+  { title: "3rd place, Educathon 2026", detail: "AI hackathon at Hebron University, with the Bousla team" },
+  { title: "7th place, IEEE RAG Hackathon", detail: "Bethlehem University, Nov 2026, with Dalil" },
+  { title: "7th place, HebronCodeJam Qualifying 2026", detail: "Programming contest (HCJQ)" },
+  { title: "PCPC 2024 and 2025", detail: "Palestinian Collegiate Programming Contest" },
+  { title: "Dean's List, four semesters", detail: "Hebron University, GPA 87.4" },
+  { title: "200+ problems solved", detail: "On Codeforces and AtCoder" }
+];
+
+window.PROJECTS = [
+  {
+    id: "ostas",
+    featured: true,
+    order: 1,
+    tags: ["web"],
+    title: "OSTAS Clinic",
+    tagline: "A website and management system for a skincare and aesthetic clinic, with real appointment booking that never double-books.",
+    kind: "Client project · Skincare & aesthetic clinic, Hebron",
+    year: "2026",
+    role: "Full-stack developer",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Row Level Security", "Edge Functions", "pg_cron", "Brevo", "Cloudflare", "Turnstile"],
+    approval: "The clinic's name and screenshots of its system appear here. Ask the clinic before publishing this case study.",
+    problem: [
+      "The clinic has separate sections for men and women, each with its own doctor. Patients need to book the right doctor at a free time without clashing appointments, and the clinic needs one place for services, patient files and orders."
+    ],
+    solution: [
+      "A calm, premium site in beige and gold, fully in Arabic (right to left) on phone, tablet and desktop.",
+      "Patients pick a service, a doctor and a free time. The booking is saved with a unique reference number, and the system respects each service's length and the break between appointments, so two bookings can never overlap.",
+      "Each section has its own doctor and WhatsApp number, and a ready confirmation message opens once the booking is saved.",
+      "A protected admin dashboard manages appointments and their status, services, sections, prices and offers, working hours, site content and logo, with booking statistics.",
+      "Each patient has a file with medical history, sessions and consultation forms per section, filled in online and reviewed by the doctor.",
+      "A product shop with orders, delivery by area and payment by bank transfer.",
+      "Email confirmations, cancellations and automatic reminders before each appointment, plus a notice to the doctor for every new booking. An FAQ, a privacy policy and search engine optimisation round it off."
+    ],
+    contribution: [
+      {
+        heading: "Data and security",
+        items: [
+          "Designed the PostgreSQL schema in Supabase with Row Level Security to protect patient data.",
+          "Blocked double booking with a constraint in the database itself, buffer time included.",
+          "Created bookings through an Edge Function with Turnstile spam protection, not by writing to the table from the browser."
+        ]
+      },
+      {
+        heading: "Automation",
+        items: [
+          "Sent confirmation, cancellation and reminder emails through Brevo.",
+          "Scheduled reminders and retries with pg_cron.",
+          "Built it to run entirely on free service plans at launch."
+        ]
+      },
+      {
+        heading: "Frontend",
+        items: [
+          "Built the Arabic (RTL) site with Next.js, TypeScript and Tailwind CSS as a static export hosted on Cloudflare.",
+          "Built the admin dashboard, patient files and the shop."
+        ]
+      }
+    ],
+    results: [
+      { value: "0", label: "double bookings possible: the database itself rejects overlapping appointments" },
+      { value: "2", label: "clinic sections, each with its own doctor and WhatsApp number" },
+      { value: "RTL", label: "fully Arabic, on phone, tablet and desktop" }
+    ],
+    notes: ["I built it with Claude Code as a development assistant and reviewed its changes."],
+    links: [{ label: "Live site", url: "https://ostas-clinic.maysammbaradeah.workers.dev/" }],
+    cover: { src: "assets/img/ostas-admin-appointments.webp", alt: "OSTAS admin dashboard in Arabic: a list of appointments with their status and the selected booking's details", w: 1000, h: 660 },
+    images: [
+      { src: "assets/img/ostas-booking-time.webp", alt: "Booking step 3 on a phone: pick a day and a free time, with a booking summary below", w: 390, h: 910 },
+      { src: "assets/img/ostas-booking-details.webp", alt: "Booking step 4: name and WhatsApp number with validation and spam protection", w: 390, h: 1100 },
+      { src: "assets/img/ostas-booking-success.webp", alt: "Booking confirmation with a unique reference number and a button to send the details by WhatsApp", w: 390, h: 750 },
+      { src: "assets/img/ostas-admin-appointments.webp", alt: "Admin dashboard: appointments with filters, status badges and a details panel to confirm or cancel", w: 1000, h: 660, wide: true },
+      { src: "assets/img/ostas-admin-hours.webp", alt: "Admin dashboard: weekly working hours for each doctor and closures that block new bookings", w: 1000, h: 771, wide: true },
+      { src: "assets/img/ostas-admin-service.webp", alt: "Admin dashboard: editing a service with its duration and price for each doctor", w: 1000, h: 928, wide: true }
+    ],
+    imageCaption: "Screenshots use made-up doctor and patient names and numbers.",
+    confirm: ""
+  },
+
+  {
+    id: "bousla",
+    featured: true,
+    order: 2,
+    tags: ["mobile", "web", "team", "ai"],
+    title: "Bousla",
+    titleAr: "بوصلة",
+    tagline: "An AI-assisted learning platform that shows students and instructors which concepts still need work.",
+    kind: "Team project · Educathon 2026, Hebron University",
+    year: "2026",
+    role: "Backend, Security, Integration & Deployment Lead",
+    stack: ["Flutter", "Flutter web", "Dart", "Firebase Auth", "Cloud Firestore", "Firestore security rules", "Firebase Hosting", "App Check", "Firebase AI Logic (Gemini)", "ESCO"],
+    problem: [
+      "Students can pass a course without mastering its foundational concepts, and often find the gaps too late. Some hesitate to ask questions or can't see how a course connects to the skills jobs ask for.",
+      "Instructors, for their part, can't easily see which concepts a whole class is struggling with."
+    ],
+    solution: [
+      "Bousla has an instructor app and a student web portal. The instructor creates a session and shares a link or QR code. Students join from their phone browser, answer in Arabic or English, and get personal feedback with next steps.",
+      "The instructor sees aggregated class insights. A concept is hidden when fewer than 3 students answered it, so no single student can be identified.",
+      "A career path view compares a chosen job's skills from the European ESCO classification with what the student has shown."
+    ],
+    contribution: [
+      {
+        heading: "Backend architecture and security",
+        items: [
+          "Set up Firebase Authentication, Firestore, Hosting, and Gemini through Firebase AI Logic.",
+          "Implemented App Check protection.",
+          "Wrote and tested the backend security rules.",
+          "Made answer keys readable by teachers only.",
+          "Implemented anonymous student participation.",
+          "Restricted each student profile to its owner.",
+          "Implemented admin approval of teacher accounts."
+        ]
+      },
+      {
+        heading: "Student profiles and sessions",
+        items: [
+          "Built optional student profiles that need explicit consent and can be deleted.",
+          "Integrated Google sign-in.",
+          "Kept sessions across browsers and devices, and showed each student their own session results.",
+          "Let students choose their profile name and image.",
+          "Investigated and fixed saving issues found in testing, including one specific to Safari."
+        ]
+      },
+      {
+        heading: "Career path and job market data",
+        items: [
+          "Connected job skills to the European ESCO classification.",
+          "Designed how local job ads are collected and implemented their processing.",
+          "Set conservative counting rules: an ad doesn't count until its skills are mapped by hand, and local statistics aren't shown for a job with fewer than 10 relevant ads."
+        ]
+      },
+      {
+        heading: "AI reliability",
+        items: [
+          "Added an automatic fallback when Gemini is slow or unavailable.",
+          "Replaced silent failures with clear error messages.",
+          "Experimented with web search for real sources and links. This stayed an experiment and was not released."
+        ]
+      },
+      {
+        heading: "Team integration and deployment",
+        items: [
+          "Reviewed teammates' pull requests and resolved merge conflicts without losing anyone's work.",
+          "Managed deployment and checked the automated tests before each release.",
+          "Coordinated team testing and turned rehearsal feedback into concrete fixes and tasks.",
+          "Updated the documentation and contributed to the presentation and the AI usage disclosure the competition required."
+        ]
+      }
+    ],
+    results: [
+      { value: "549", label: "automated tests passing on 28 Nov 2026: 358 app, 134 engine, 57 security rules" },
+      { value: "3rd", label: "place at Educathon 2026" },
+      { value: "AR / EN", label: "students answer in Arabic or English" }
+    ],
+    notes: [
+      "Bousla is a team project built for a competition. It runs as a live web app on Firebase's free plan, not as a commercial product.",
+      "Test counts are from the team's record of 28 Nov 2026 and may differ today.",
+      "The team used Claude Code as a development assistant, as stated in the project's AI usage disclosure."
+    ],
+    links: [
+      { label: "Code on GitHub", url: "https://github.com/MaysamMB/Bousla" },
+      { label: "Live web app", url: "https://bousla-educathon.web.app" }
+    ],
+    images: [
+      { src: "assets/img/bousla-join-en.webp", alt: "Bousla student portal on a phone: the screen to join a session with a code", w: 480, h: 1066 },
+      { src: "assets/img/bousla-answer-en.webp", alt: "Bousla question screen in English: 'Which property must a primary key have?' with three options", w: 480, h: 1066 },
+      { src: "assets/img/bousla-answer-ar.webp", alt: "The same Bousla question screen in Arabic, laid out right to left", w: 480, h: 1066 }
+    ],
+    imageNote: "Add a screenshot of the instructor app's class insights, if the team agrees."
+  },
+
+  {
+    id: "staff-permissions",
+    featured: true,
+    order: 3,
+    tags: ["mobile", "team"],
+    title: "Staff Permissions",
+    tagline: "Lets a business owner decide exactly what each employee can see and do in a debt-tracking app, with the server enforcing it.",
+    kind: "Internship feature · Co.Te.De Technologies",
+    year: "2026",
+    role: "Flutter frontend developer",
+    stack: ["Flutter", "Riverpod 3", "Dio", "REST API", "TestFlight"],
+    approval: "This is your employer's product. Ask Co.Te.De before publishing this case study or its screenshot.",
+    problem: [
+      "Before this feature, a staff account had broad access. A shop owner had two bad options: give an employee everything, or do all the work themselves."
+    ],
+    solution: [
+      "The owner turns 30 permissions in 9 groups on or off for each employee, starting from ready-made defaults for each role. Every switch has a line explaining its effect in plain words.",
+      "The server is the source of truth and rejects any request that isn't allowed. The app hides or disables what an employee can't use, so they never press a button only to get an error.",
+      "Saving is all or nothing in one request, so an employee is never left half updated. If permissions can't be loaded, or the device is offline, the app blocks changes instead of allowing everything."
+    ],
+    contribution: [
+      {
+        heading: "My part: the Flutter frontend",
+        items: [
+          "Screens to add a staff member with role defaults and to manage permissions with switches, plain-language notes and dependencies between permissions.",
+          "A tolerant parser for the permission tree that skips unexpected values instead of crashing.",
+          "Automatic refresh when the server refuses a request (at most once every 10 seconds), and an offline mode that blocks changes until permissions are checked again.",
+          "Prepared the feature's Demo Day presentation, December 2026."
+        ]
+      }
+    ],
+    results: [
+      { value: "30", label: "permissions in 9 groups" },
+      { value: "3", label: "roles with server-side defaults" }
+    ],
+    notes: ["Built as part of a team. The team used Claude Code as a development assistant."],
+    links: [],
+    images: [
+      { src: "assets/img/staff-add-account.webp", alt: "Add Account screen: phone number, full name, role set to Staff, and permission groups showing how many are on", w: 480, h: 1039 }
+    ],
+    confirm: ""
+  },
+
+  {
+    id: "student-schedule",
+    featured: true,
+    order: 4,
+    tags: ["mobile"],
+    title: "Student Schedule",
+    tagline: "A university schedule app with a daily overview, filters and dark mode.",
+    kind: "Personal project",
+    year: "2025",
+    role: "Design and development",
+    stack: ["React Native", "Expo", "React Navigation", "Context API"],
+    problem: ["Students juggle lectures, labs, assignments and exams across a week and want one quick view of today."],
+    solution: [
+      "The home screen greets the student, sums up today's classes, assignments and homework, and lists courses with lecture or lab badges.",
+      "A horizontal filter bar switches between Today, Exams, Project and Courses. Tapping a course opens its details. A moon button switches between dark and light mode."
+    ],
+    contribution: [
+      {
+        heading: "What I built",
+        items: [
+          "All screens: home with overview panel, filters and course list, and a course details screen.",
+          "Stack navigation that passes the selected course to the details screen.",
+          "Shared state through React Context API.",
+          "Full dark and light themes."
+        ]
+      }
+    ],
+    results: [],
+    notes: [],
+    links: [{ label: "Code on GitHub", url: "https://github.com/MaysamMB/Student-Schedule-App" }],
+    images: [
+      { src: "assets/img/schedule-dark-home.webp", alt: "Student Schedule home screen in dark mode with today's overview and course list", w: 316, h: 693 },
+      { src: "assets/img/schedule-light-home.webp", alt: "Student Schedule home screen in light mode", w: 327, h: 700 }
+    ]
+  },
+
+  {
+    id: "skinaura",
+    featured: true,
+    order: 5,
+    tags: ["web"],
+    title: "SkinAura",
+    tagline: "A responsive skincare store website with login, a cart and product management.",
+    kind: "Personal project",
+    year: "2025",
+    role: "Design and development",
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    problem: ["A small beauty brand needs a site that works on any screen and lets staff manage products without editing code."],
+    solution: [
+      "A multi-section responsive storefront: hero, featured products, services and pricing, team, news and contact.",
+      "A PHP and MySQL backend adds user login, a shopping cart, and full create, read, update and delete for products."
+    ],
+    contribution: [
+      {
+        heading: "What I built",
+        items: [
+          "The frontend layout with Flexbox and Grid, dropdown navigation and hover effects.",
+          "Login and product CRUD pages in PHP connected to MySQL.",
+          "The shopping cart and error pages."
+        ]
+      }
+    ],
+    results: [],
+    notes: ["The GitHub Pages demo only shows the frontend. Login, cart and product management need the PHP and MySQL backend running locally."],
+    links: [
+      { label: "Code on GitHub", url: "https://github.com/MaysamMB/SkinAura-WebSite-Project" },
+      { label: "Frontend demo", url: "https://maysammb.github.io/SkinAura-WebSite-Project/" }
+    ],
+    cover: { src: "assets/img/skinaura-home.webp", alt: "SkinAura home page: a full-width hero with the headline Where beauty meets science for you, navigation and two buttons", w: 1000, h: 483 },
+    images: [
+      { src: "assets/img/skinaura-home.webp", alt: "SkinAura home page: a full-width hero with the headline Where beauty meets science for you, navigation and two buttons", w: 1000, h: 483, wide: true }
+    ],
+    imageNote: "Add a screenshot of the product management page if you have one."
+  },
+
+  {
+    id: "dalil",
+    featured: true,
+    order: 6,
+    tags: ["web", "team", "ai"],
+    title: "Dalil",
+    titleAr: "دليل",
+    tagline: "An Arabic-first academic advisor that answers students' questions from official university documents, with the source and page for every answer.",
+    kind: "Team project · IEEE RAG Hackathon 2026, Bethlehem University",
+    year: "2026",
+    role: "Technical Lead & RAG Engineer",
+    stack: ["Python", "Retrieval-Augmented Generation", "ChromaDB", "sentence-transformers", "OpenAI API", "Gradio", "PyMuPDF", "EasyOCR", "pytest"],
+    problem: ["University rules are spread across regulations, guides and study plans. Students ask in everyday Palestinian Arabic, while the documents use formal Arabic."],
+    solution: [
+      "Dalil indexes official university documents, rewrites a dialect or follow-up question into formal Arabic, retrieves the relevant passages, and answers only from that evidence, citing the source and the page or article.",
+      "When the documents don't cover a question, it says so instead of guessing."
+    ],
+    contribution: [
+      {
+        heading: "Repository and architecture",
+        items: [
+          "Set up the project on GitHub and split it into separate modules: ingestion, chunking, embeddings, retrieval and generation.",
+          "Ran all work through feature branches and pull requests."
+        ]
+      },
+      {
+        heading: "Arabic documents and retrieval",
+        items: [
+          "Fixed Arabic text extraction from PDFs, added OCR for scanned files and made indexing more robust.",
+          "Compared several multilingual embedding models on Arabic questions and chose multilingual-e5-small from the results.",
+          "Rewrote dialect questions into formal Arabic before searching, and preferred the newest version when a document exists in several versions."
+        ]
+      },
+      {
+        heading: "Generation and evaluation",
+        items: [
+          "Connected the system to an LLM through the OpenAI API, with answers built only from retrieved sources and shown with citations.",
+          "Made it refuse questions outside the documents, and show the tokens and cost of each answer.",
+          "Built an evaluation script and test questions, including a check that citations are correct, and wrote an evaluation report from live runs."
+        ]
+      },
+      {
+        heading: "Interface and documentation",
+        items: [
+          "Built the Arabic right-to-left Gradio interface.",
+          "Wrote the full README with an AI usage disclosure."
+        ]
+      }
+    ],
+    results: [{ value: "7th", label: "place at the IEEE RAG Hackathon, Bethlehem University, Nov 2026" }],
+    notes: ["An independent prototype using public information from Palestine Polytechnic University. It doesn't replace official advisors."],
+    links: [{ label: "Code on GitHub", url: "https://github.com/MaysamMB/IEEE-RAG-Hackathon" }],
+    cover: { src: "assets/img/dalil-answer.webp", alt: "Dalil answering a question about the minimum credit hours per semester in Arabic, with its sources: the regulation article and the guide page", w: 1170, h: 641 },
+    images: [
+      { src: "assets/img/dalil-answer.webp", alt: "Dalil answers a question about the minimum credit hours per semester and lists its sources: a regulation article and a page of the university guide", w: 1170, h: 641, wide: true },
+      { src: "assets/img/dalil-refusal.webp", alt: "Asked to write a song, Dalil politely declines because it only answers academic questions from the university's documents", w: 809, h: 507, wide: true },
+      { src: "assets/img/dalil-chat.webp", alt: "Dalil's Arabic chat interface: the title Smart Academic Advisor, a conversation area and a box to type a question", w: 1000, h: 625, wide: true }
+    ]
+  },
+
+  {
+    id: "todo-app",
+    featured: false,
+    order: 7,
+    tags: ["mobile"],
+    title: "To-do app",
+    tagline: "Flutter task manager with Riverpod, a REST API through Dio and local storage, deployed to GitHub Pages by GitHub Actions.",
+    stack: ["Flutter", "Riverpod", "Dio", "shared_preferences", "GitHub Actions"],
+    links: [{ label: "Code", url: "https://github.com/MaysamMB/to_do_app" }],
+    images: []
+  },
+  {
+    id: "shop-app",
+    featured: false,
+    order: 8,
+    tags: ["mobile"],
+    title: "Shop App (Flutter)",
+    tagline: "Fruit and vegetable shop with tabbed categories, quantity controls and a live order summary.",
+    stack: ["Flutter", "Dart"],
+    links: [{ label: "Code", url: "https://github.com/MaysamMB/Shop_App" }],
+    images: [{ src: "assets/img/shop-app-home.webp", alt: "Flutter shop app home screen with item list and order summary", w: 363, h: 548 }]
+  },
+  {
+    id: "hebron-shop",
+    featured: false,
+    order: 9,
+    tags: ["mobile"],
+    title: "Hebron Shop (React Native)",
+    tagline: "Gadget shop with product cards, a cart in Context API and a live cart badge.",
+    stack: ["React Native", "Expo", "Context API"],
+    links: [{ label: "Code", url: "https://github.com/MaysamMB/Hebron_Shop_ReactNative" }],
+    images: [{ src: "assets/img/hebron-shop-home.webp", alt: "Hebron Shop home screen with product cards", w: 325, h: 704 }]
+  },
+  {
+    id: "athkar",
+    featured: false,
+    order: 10,
+    tags: ["mobile"],
+    title: "Morning Athkar",
+    tagline: "Arabic morning remembrance app with a tap counter for each dhikr.",
+    stack: ["React Native", "Expo"],
+    links: [{ label: "Code", url: "https://github.com/MaysamMB/AZKAR_SABAH_APP" }],
+    images: [{ src: "assets/img/athkar-home.webp", alt: "Athkar app showing Arabic text cards with counters", w: 325, h: 705 }]
+  }
+];
