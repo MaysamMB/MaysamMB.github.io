@@ -96,7 +96,6 @@ window.PROJECTS = [
     year: "2026",
     role: "Full-stack developer",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Row Level Security", "Edge Functions", "pg_cron", "Brevo", "Cloudflare", "Turnstile"],
-    approval: "The clinic's name and screenshots of its system appear here. Ask the clinic before publishing this case study.",
     problem: [
       "The clinic has separate sections for men and women, each with its own doctor. Patients need to book the right doctor at a free time without clashing appointments, and the clinic needs one place for services, patient files and orders."
     ],
@@ -257,7 +256,6 @@ window.PROJECTS = [
     year: "2026",
     role: "Flutter frontend developer",
     stack: ["Flutter", "Riverpod 3", "Dio", "REST API", "TestFlight"],
-    approval: "This is your employer's product. Ask Co.Te.De before publishing this case study or its screenshot.",
     problem: [
       "Before this feature, a staff account had broad access. A shop owner had two bad options: give an employee everything, or do all the work themselves."
     ],
