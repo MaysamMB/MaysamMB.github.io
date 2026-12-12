@@ -160,19 +160,25 @@ window.PROJECTS = [
     tags: ["mobile", "web", "team", "ai"],
     title: "Bousla",
     titleAr: "بوصلة",
-    tagline: "An AI-assisted learning platform that shows students and instructors which concepts still need work.",
-    kind: "Team project · Educathon 2026, Hebron University",
+    tagline: "An AI-powered learning compass that looks past grades to find the concepts students haven't really mastered yet.",
+    kind: "Team project (G_Ai) · Educathon 2026, Hebron University",
     year: "2026",
     role: "Backend, Security, Integration & Deployment Lead",
     stack: ["Flutter", "Flutter web", "Dart", "Firebase Auth", "Cloud Firestore", "Firestore security rules", "Firebase Hosting", "App Check", "Firebase AI Logic (Gemini)", "ESCO"],
     problem: [
-      "Students can pass a course without mastering its foundational concepts, and often find the gaps too late. Some hesitate to ask questions or can't see how a course connects to the skills jobs ask for.",
-      "Instructors, for their part, can't easily see which concepts a whole class is struggling with."
+      "A student can pass a course and still have gaps in foundational concepts. Those gaps usually only show up later, in the courses built on them.",
+      "Many students also can't see how what they study connects to the careers they want."
     ],
     solution: [
-      "Bousla has an instructor app and a student web portal. The instructor creates a session and shares a link or QR code. Students join from their phone browser, answer in Arabic or English, and get personal feedback with next steps.",
-      "The instructor sees aggregated class insights. A concept is hidden when fewer than 3 students answered it, so no single student can be identified.",
-      "A career path view compares a chosen job's skills from the European ESCO classification with what the student has shown."
+      "AI runs through the whole platform, from preparing the content to guiding each student, while the instructor stays in control.",
+      "AI generates, the instructor approves: AI works through the course material and generates questions and learning resources for its key concepts. The instructor approves, edits or rejects each one, or adds their own.",
+      "Instant participation: instructors launch short in-class questions, and students join with a QR code or link. There's no app to install.",
+      "Concept-level insight: every question is mapped to a concept, so Bousla estimates mastery per concept instead of giving one score.",
+      "Personalized learning: AI points out possible prerequisite gaps, explains them, and recommends resources matched to each student.",
+      "Learn, then verify: after studying, the student takes a follow-up quiz that checks whether the gap has actually closed.",
+      "Career path: course concepts are linked to real career skills, so students see which skills they're building toward a target role and what's still missing.",
+      "Live classroom insights: instructors see aggregated results during class, and a concept is hidden when fewer than 3 students answered it, to protect privacy.",
+      "Bilingual: full Arabic and English support from day one."
     ],
     contribution: [
       {
