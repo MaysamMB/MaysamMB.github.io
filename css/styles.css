@@ -343,3 +343,10 @@ body:not(.is-preview) .confirm { display: none; }
 @media (max-width: 860px) { .tour[data-device="browser"] { grid-template-columns: 1fr; } .tour[data-device="browser"] .tour-stage { max-width: 640px; } }
 @media (max-width: 760px) { .tour[data-device="browser"] .tour-stage { max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .fit-top .screen img.on { transition: none; transform: none; } }
+
+/* Hero phone: Bousla's splash screen, then its home screen, on a loop */
+.mscreen { position: relative; display: block; aspect-ratio: 480 / 900; overflow: hidden; border-radius: 24px; background: #0B1230; }
+.mphone .mscreen img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: top; }
+.mscreen .m2 { animation: mhome 8s var(--ease) infinite; }
+@keyframes mhome { 0%, 24% { opacity: 0; transform: scale(1.05); } 32%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mscreen .m2 { animation: none; opacity: 1; } }
