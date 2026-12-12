@@ -120,6 +120,72 @@
   /* ---------- Case study ---------- */
   const section = (title, html, cls = "") => (html ? `<section class="reveal ${cls}"><h2>${title}</h2>${html}</section>` : "");
   const flow = (arr) => `<ul class="flow">${arr.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`;
+  /* ---------- App tour: a phone that walks through one track of screens at a time ---------- */
+  const tourHtml = (tour) => `
+    <div class="tour-tabs" role="tablist" aria-label="Choose whose side of the app to see">${tour.tracks.map((tr, k) => `<button type="button" role="tab" id="tt-${tr.id}" aria-selected="${!k}" aria-controls="tour" data-track="${k}">${t(tr.label)}<small>${tr.steps.length}</small></button>`).join("")}</div>
+    <div class="tour" id="tour" role="tabpanel">
+      <div class="tour-stage">
+        <div class="phone" id="phone"><div class="screen" id="screen"></div><span class="notch" aria-hidden="true"></span></div>
+        <div class="tour-ctrl">
+          <button type="button" data-step="-1" aria-label="Previous screen">←</button>
+          <span id="tour-count" aria-live="polite"></span>
+          <button type="button" data-step="1" aria-label="Next screen">→</button>
+        </div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    ${tour.caption ? `<p class="meta">${t(tour.caption)}</p>` : ""}`;
+
+  function initTour(tour) {
+    const root = $("tour"), screen = $("screen"), list = $("steps"), count = $("tour-count");
+    let tr = 0, at = 0, stopped = calm, seen = false, hold = false;
+    const steps = () => tour.tracks[tr].steps;
+    const play = () => { root.classList.toggle("auto", !stopped); root.classList.toggle("playing", seen && !hold); };
+    function loadTrack(k) {
+      tr = k; at = 0;
+      document.querySelectorAll(".tour-tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.track === k)));
+      root.setAttribute("aria-labelledby", "tt-" + tour.tracks[k].id);
+      screen.innerHTML = steps().map((s, i) => img(s, i ? "" : "on")).join("");
+      list.innerHTML = steps().map((s, i) => `<li${i ? "" : ' class="on"'}><button type="button" data-i="${i}"${i ? "" : ' aria-current="step"'}><span class="n">${i + 1}</span><span class="tx"><b>${t(s.title)}</b><span class="d">${t(s.text)}</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>`).join("");
+      show(0, 0, false);
+    }
+    function show(i, dir, user) {
+      const n = steps().length;
+      i = (i + n) % n;
+      const imgs = screen.children;
+      [...imgs].forEach((el, k) => {
+        el.classList.remove("on", "from-l", "from-r");
+        el.toggleAttribute("aria-hidden", k !== i);
+        if (k === i) { if (dir && !calm) { el.classList.add(dir > 0 ? "from-r" : "from-l"); void el.offsetWidth; el.classList.remove("from-r", "from-l"); } el.classList.add("on"); el.loading = "eager"; }
+      });
+      if (imgs[(i + 1) % n]) imgs[(i + 1) % n].loading = "eager";
+      [...list.children].forEach((li, k) => { li.classList.toggle("on", k === i); li.firstChild.toggleAttribute("aria-current", k === i); if (k === i) li.firstChild.setAttribute("aria-current", "step"); });
+      at = i;
+      count.textContent = `${i + 1} / ${n}`;
+      count.setAttribute("aria-live", user ? "polite" : "off");
+    }
+    const go = (i, dir) => { stopped = true; play(); show(i, dir, true); };
+    document.querySelectorAll(".tour-tabs [role=tab]").forEach((b) => b.addEventListener("click", () => { stopped = true; play(); loadTrack(+b.dataset.track); }));
+    document.querySelector(".tour-tabs").addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const k = (tr + 1) % tour.tracks.length; stopped = true; play(); loadTrack(k); $("tt-" + tour.tracks[k].id).focus();
+    });
+    list.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i, +b.dataset.i > at ? 1 : -1); });
+    root.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => go(at + +b.dataset.step, +b.dataset.step)));
+    list.addEventListener("animationend", (e) => { if (e.target.closest("li.on") && !stopped) show(at + 1, 1, false); });
+    root.addEventListener("keydown", (e) => { if (e.target.closest(".steps, .phone, .tour-ctrl") && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); go(at + (e.key === "ArrowDown" ? 1 : -1), e.key === "ArrowDown" ? 1 : -1); list.children[at].firstChild.focus(); } });
+    let x0 = null;
+    $("phone").addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    $("phone").addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+    root.addEventListener("pointerenter", () => { hold = true; play(); });
+    root.addEventListener("pointerleave", () => { hold = false; play(); });
+    root.addEventListener("focusin", () => { hold = true; play(); });
+    root.addEventListener("focusout", () => { hold = false; play(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; play(); }), { threshold: 0.5 }).observe(root);
+    loadTrack(0);
+    play();
+  }
+
   function renderCase(p) {
     const i = featured.indexOf(p), prev = featured[i - 1], next = featured[i + 1];
     const gallery = p.images.length
@@ -151,7 +217,7 @@
         </div>
         ${section("My contribution", `<div class="contrib">${p.contribution.map((c, k) => `<details${k < 2 ? " open" : ""}><summary>${t(c.heading)}<small>${c.items.length}</small></summary><ul>${c.items.map((x) => `<li>${t(x)}</li>`).join("")}</ul></details>`).join("")}</div>`)}
         ${section("Technologies", chips(p.stack))}
-        ${section("Screenshots", gallery + note(p.imageNote))}
+        ${p.tour ? section("App tour", tourHtml(p.tour), "tour-sec") : section("Screenshots", gallery + note(p.imageNote))}
         ${p.notes && p.notes.length ? section("Good to know", `<div class="notes"><ul>${p.notes.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div>`) : ""}
         <nav class="prevnext reveal" aria-label="More case studies">
           ${prev ? `<a href="#case-${prev.id}"><small>← Previous</small>${t(prev.title)}</a>` : ""}
@@ -159,6 +225,7 @@
         </nav>
       </div></div>`;
     watch($("case"));
+    if (p.tour) initTour(p.tour);
     const g = $("gallery");
     $("case").querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => g.scrollBy({ left: +b.dataset.g * g.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" })));
     if (g) g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); g.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 260 }); } });

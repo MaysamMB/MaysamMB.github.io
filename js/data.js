@@ -248,7 +248,27 @@ window.PROJECTS = [
       { src: "assets/img/bousla-answer-en.webp", alt: "Bousla question screen in English: 'Which property must a primary key have?' with three options", w: 480, h: 1066 },
       { src: "assets/img/bousla-answer-ar.webp", alt: "The same Bousla question screen in Arabic, laid out right to left", w: 480, h: 1066 }
     ],
-    imageNote: "Add a screenshot of the instructor app's class insights, if the team agrees."
+    tour: {
+      caption: "Screenshots from the live web app. The session code and QR code are blurred, and the student email is replaced.",
+      tracks: [
+        { id: "student", label: "Student", steps: [
+          { src: "assets/img/bousla-home.webp", w: 480, h: 1039, alt: "Bousla home screen in Arabic with two buttons: join a session, and I'm an instructor", title: "Join a live session", text: "Students join their class session by scanning the instructor's QR code or typing the join code." },
+          { src: "assets/img/bousla-answer-ar.webp", w: 480, h: 1066, alt: "A Bousla question in Arabic about primary keys, with three options", title: "Answer, concept by concept", text: "Every question is linked to a course concept, so each answer becomes evidence about that concept, not just a mark." },
+          { src: "assets/img/bousla-answer-en.webp", w: 480, h: 1066, alt: "The same question screen in English, laid out left to right", title: "Arabic or English", text: "The whole app switches between Arabic and English, right to left or left to right, in light or dark mode." },
+          { src: "assets/img/bousla-profile.webp", w: 480, h: 1039, alt: "Student profile with a knowledge map, learning progress and career path", title: "My learning journey", text: "The profile brings it together: a knowledge map of concepts to review, progress across saved sessions, and a career path." },
+          { src: "assets/img/bousla-my-sessions.webp", w: 480, h: 1039, alt: "List of a student's sessions, each concept marked as may need review, in progress or not enough evidence yet", title: "Mastery for each concept", text: "Each session shows where the student stands on every concept. The app says these are estimates from a few questions, not final judgments." },
+          { src: "assets/img/bousla-career.webp", w: 480, h: 1039, alt: "Experimental career path screen: choose a job such as database developer and see core and useful skills", title: "Career path (experimental)", text: "Students pick a job, such as database developer, and see which skills from the European ESCO classification their courses already measure." },
+          { src: "assets/img/bousla-market.webp", w: 480, h: 1039, alt: "Local market panel: the skills most requested in a sample of 10 local job posts", title: "What local jobs ask for", text: "An early sample of 10 local job posts shows the most requested skills, and which of them Bousla can measure so far." }
+        ] },
+        { id: "instructor", label: "Instructor", steps: [
+          { src: "assets/img/bousla-question-review.webp", w: 480, h: 1039, alt: "Question review screen: AI-suggested questions from the course material waiting for approval, with approve, edit and reject buttons", title: "AI drafts, the instructor decides", text: "Gemini suggests questions from the course material, each linked to a concept. Nothing reaches students until the instructor approves, edits or rejects it." },
+          { src: "assets/img/bousla-resources.webp", w: 480, h: 1039, alt: "Learning resources screen: AI suggestions that describe what to search for, waiting for the instructor to add a link", title: "Learning resources", text: "The AI only describes what to look for. The instructor finds the real source, checks it and adds the link, so students see approved resources only." },
+          { src: "assets/img/bousla-new-session.webp", w: 480, h: 1039, alt: "New session screen for a databases course, using 9 approved questions", title: "Start a session", text: "The instructor picks the course and opens a session with the approved questions." },
+          { src: "assets/img/bousla-join-qr.webp", w: 480, h: 1039, alt: "Session screen with a join code, link and QR code, blurred here, plus a large classroom view and the number of answers", title: "Share it with the class", text: "A join code, link and QR code, a large view for the projector, and a live count of students and answers." },
+          { src: "assets/img/bousla-class-insights.webp", w: 480, h: 1039, alt: "Session results: a summary of the class's concepts with review priorities and a presentation mode", title: "What does the class understand?", text: "Results sum up the class by concept, point out what to review first, and have a presentation mode for showing them in class." }
+        ] }
+      ]
+    }
   },
 
   {
