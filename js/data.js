@@ -19,6 +19,8 @@ window.SITE = {
   summary:
     "Computer Science student at Hebron University. I build mobile and web apps with Flutter, Next.js, Firebase and Supabase, and I care about the parts that keep a project safe and reliable: security rules, tests and deployment.",
   url: "https://maysammb.github.io/", // change if you deploy elsewhere
+  // Your photo: put the file in assets/img and write its path here. Leave "" to show the MB monogram.
+  photo: { src: "assets/img/maysam.webp", alt: "Maysam Baradiya" },
   links: [
     { label: "GitHub", url: "https://github.com/MaysamMB" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/maysam-baradiya-589757347" },
@@ -67,21 +69,29 @@ window.EDUCATION = [
   }
 ];
 
+// Certificates, newest first. "short" is the issuer's initials shown on the badge.
 window.TRAINING = [
-  { title: "Front-End Web Developer", org: "SEF Academy", dates: "Jul 2025 to Apr 2026" },
-  { title: "Advanced Problem Solving", org: "Gaza Sky Geeks", dates: "Aug to Nov 2025" },
-  { title: "Flutter Mobile App Development", org: "Al-Raja Company", dates: "2025" },
-  { title: "AI Programming with Python and TensorFlow Nanodegree", org: "Udacity", dates: "Jun to Nov 2024" },
-  { title: "Intermediate Problem Solving", org: "Gaza Sky Geeks", dates: "Jun to Oct 2024" }
+  { title: "Front-End Web Developer", org: "SEF Academy", short: "SEF", dates: "Jul 2025 to Apr 2026" },
+  { title: "Advanced Problem Solving", org: "Gaza Sky Geeks", short: "GSG", dates: "Aug to Nov 2025" },
+  { title: "Flutter Mobile App Development", org: "Al-Raja Company", short: "AR", dates: "2025" },
+  { title: "AI Programming with Python and TensorFlow Nanodegree", org: "Udacity", short: "U", dates: "Jun to Nov 2024" },
+  { title: "Intermediate Problem Solving", org: "Gaza Sky Geeks", short: "GSG", dates: "Jun to Oct 2024" }
 ];
 
-window.ACHIEVEMENTS = [
-  { title: "3rd place, Educathon 2026", detail: "AI hackathon at Hebron University, with the Bousla team" },
-  { title: "7th place, IEEE RAG Hackathon", detail: "Bethlehem University, Nov 2026, with Dalil" },
-  { title: "7th place, HebronCodeJam Qualifying 2026", detail: "Programming contest (HCJQ)" },
-  { title: "PCPC 2024 and 2025", detail: "Palestinian Collegiate Programming Contest" },
-  { title: "Dean's List, four semesters", detail: "Hebron University, GPA 87.4" },
-  { title: "200+ problems solved", detail: "On Codeforces and AtCoder" }
+// Competitions. "rank" is the big badge; "medal" picks its colour (gold, silver, bronze, blue). "case" links to a case study.
+window.COMPETITIONS = [
+  { rank: "3rd", medal: "bronze", title: "Educathon 2026", kind: "AI hackathon", where: "Hebron University", year: "2026", team: "Team G_Ai, with Bousla", case: "bousla" },
+  { rank: "7th", medal: "blue", title: "IEEE RAG Hackathon", kind: "AI hackathon", where: "Bethlehem University", year: "Nov 2026", team: "Team G_AI, with Dalil", case: "dalil" },
+  { rank: "7th", medal: "blue", title: "HebronCodeJam Qualifying", kind: "Programming contest", where: "HCJQ", year: "2026" },
+  { rank: "2×", medal: "mint", title: "Palestinian Collegiate Programming Contest", kind: "ICPC-style contest", where: "PCPC", year: "2024 and 2025" }
+];
+
+// The animated numbers above the tabs.
+window.COUNTERS = [
+  { value: 4, label: "competitions" },
+  { value: 5, label: "certificates" },
+  { value: 200, suffix: "+", label: "problems solved" },
+  { value: 4, label: "semesters on the Dean's List" }
 ];
 
 window.PROJECTS = [

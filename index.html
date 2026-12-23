@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maysam Baradiya · Flutter & Frontend Developer</title>
-<meta name="claude:search" content="A light, lively personal developer portfolio on a warm paper background with bright blue, apricot and mint accents, a browser and phone mock-up in the hero, skills, filterable project cards, a timeline of experience, achievements and contact links. Each project opens a full case study with the problem, solution, personal contribution, tech stack and a screenshot gallery. Similar to a one-page developer portfolio or resume site.">
+<meta name="claude:search" content="A light, lively personal developer portfolio on a warm paper background with bright blue, apricot and mint accents. The About section shows a phone whose profile screen assembles itself piece by piece, and an Achievements section switches between competition cards with medals and a certificates timeline. Projects open full case studies with screenshots. Similar to an animated one-page developer portfolio or resume site.">
 <meta name="description" content="Maysam Baradiya, Flutter and frontend developer from Palestine. Computer Science student at Hebron University. Case studies of OSTAS Clinic, Bousla, Student Schedule, SkinAura and more.">
 <meta name="author" content="Maysam Baradiya">
 <meta name="theme-color" content="#FAF6EF">
@@ -28,6 +28,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="preview" id="preview-bar" hidden>Preview: pink notes and highlighted brackets are things to check or fill in before publishing.</div>
 
 <header class="top" id="header">
@@ -78,11 +79,39 @@
     </section>
 
     <section class="band" id="about" aria-labelledby="about-title">
-      <div class="wrap grid2">
-        <div class="reveal">
-          <span class="eyebrow">About me</span>
-          <h2 id="about-title">Who I am</h2>
-          <div id="about-text"></div>
+      <div class="wrap">
+        <div class="about-top">
+          <div class="build-wrap">
+            <div class="build" id="build" role="img" aria-label="A phone screen assembling itself into Maysam's profile: Flutter and frontend developer, Computer Science at Hebron University, GPA 87.4 and Dean's List for four semesters, Flutter intern at Co.Te.De Technologies.">
+              <div class="bphone">
+                <div class="bscreen">
+                  <div class="pc p-status" style="--i:0;--x:0;--y:-60px;--r:0deg"><span>9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+                  <div class="pc p-cover" style="--i:1;--x:-120px;--y:-40px;--r:-8deg"></div>
+                  <div class="pc p-avatar" style="--i:2;--x:0;--y:-160px;--r:20deg"><span class="frame" id="portrait-frame"><span class="mono">MB</span></span></div>
+                  <div class="pc p-name" style="--i:3;--x:140px;--y:0;--r:6deg"><b id="type-name">Maysam Baradiya</b><span>Flutter &amp; Frontend Developer</span></div>
+                  <div class="pc p-row" style="--i:4;--x:-180px;--y:20px;--r:-10deg"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5zm4 2.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/></svg><span><b>Computer Science</b>Hebron University</span></div>
+                  <div class="pc p-row" style="--i:5;--x:180px;--y:30px;--r:9deg"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span><b>GPA 87.4</b>Dean's List, 4 semesters</span></div>
+                  <div class="pc p-row" style="--i:6;--x:-160px;--y:40px;--r:-7deg"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg><span><b>Flutter Intern</b>Co.Te.De Technologies</span></div>
+                  <div class="pc p-stats" style="--i:7;--x:0;--y:140px;--r:-4deg">
+                    <div><b data-n="10">10</b><small>projects</small></div>
+                    <div><b data-n="4">4</b><small>contests</small></div>
+                    <div><b data-n="5">5</b><small>certificates</small></div>
+                  </div>
+                  <div class="pc p-chips" style="--i:8;--x:120px;--y:120px;--r:8deg"><span>Flutter</span><span>Firebase</span><span>Supabase</span><span>Next.js</span><span>React Native</span></div>
+                  <a class="pc p-cta" href="#projects" tabindex="-1" style="--i:9;--x:0;--y:200px;--r:0deg">See my work</a>
+                </div>
+                <span class="bnotch" aria-hidden="true"></span>
+              </div>
+              <span class="badge b1" aria-hidden="true"><b>3rd</b> Educathon 2026</span>
+              <span class="badge b2" aria-hidden="true"><b>7th</b> IEEE RAG Hackathon</span>
+            </div>
+            <button type="button" class="replay" id="replay">↻ Build it again</button>
+          </div>
+          <div class="reveal" style="--d:.08s">
+            <span class="eyebrow">About me</span>
+            <h2 id="about-title">Who I am</h2>
+            <div id="about-text"></div>
+          </div>
         </div>
         <div class="about-card reveal" style="--d:.1s">
           <h2 style="font-size:24px">Skills and technologies</h2>
@@ -109,14 +138,12 @@
         <div class="reveal">
           <span class="eyebrow">Experience</span>
           <h2 id="exp-title">Where I've worked</h2>
-          <ul class="items" id="exp"></ul>
-          <h2 style="margin-top:36px;font-size:30px">Education</h2>
-          <ul class="items" id="edu"></ul>
+          <ul class="items draw" id="exp"></ul>
         </div>
         <div class="reveal" style="--d:.1s">
-          <span class="eyebrow">Learning</span>
-          <h2>Training and certificates</h2>
-          <ul class="items" id="training"></ul>
+          <span class="eyebrow">Education</span>
+          <h2>Where I study</h2>
+          <ul class="items draw" id="edu"></ul>
         </div>
       </div>
     </section>
@@ -124,8 +151,16 @@
     <section class="band tint" id="achievements" aria-labelledby="ach-title">
       <div class="wrap">
         <span class="eyebrow reveal">Achievements</span>
-        <h2 id="ach-title" class="reveal">Competitions and results</h2>
-        <ul class="wins" id="wins"></ul>
+        <h2 id="ach-title" class="reveal">Competitions and certificates</h2>
+        <p class="lead reveal">Hackathons and programming contests I competed in with my teams, and the training behind them.</p>
+        <div class="counters reveal" id="counters"></div>
+        <div class="seg reveal" role="tablist" aria-label="Show competitions or certificates" id="ach-tabs">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-comp" aria-controls="panel-comp" aria-selected="true">Competitions</button>
+          <button type="button" role="tab" id="tab-cert" aria-controls="panel-cert" aria-selected="false" tabindex="-1">Certificates</button>
+        </div>
+        <div class="ach-panel" role="tabpanel" id="panel-comp" aria-labelledby="tab-comp"><ul class="comps" id="comps"></ul></div>
+        <div class="ach-panel" role="tabpanel" id="panel-cert" aria-labelledby="tab-cert" hidden><ol class="certs" id="certs"></ol></div>
       </div>
     </section>
   </div>

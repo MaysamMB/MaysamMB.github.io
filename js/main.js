@@ -5,6 +5,8 @@
   const S = window.SITE, P = window.PROJECTS.slice().sort((a, b) => a.order - b.order);
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) document.documentElement.classList.add("calm");
+  const fine = matchMedia("(pointer: fine)").matches;
 
   // Escape text, then highlight [placeholders] so they're easy to spot.
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -22,6 +24,8 @@
   $("hero-summary").innerHTML = t(S.summary);
   $("about-text").innerHTML = S.about.map((p) => `<p>${t(p)}</p>`).join("");
   $("skills").innerHTML = window.SKILLS.map((g) => `<div><h3>${t(g.group)}</h3>${chips(g.items)}</div>`).join("");
+  document.querySelectorAll(".about-card .chips li").forEach((li, k) => li.style.setProperty("--c", k));
+  if (S.photo && S.photo.src) $("portrait-frame").innerHTML = `<img src="${esc(S.photo.src)}" alt="" width="400" height="400" decoding="async">`;
 
   const featured = P.filter((p) => p.featured);
   $("featured").innerHTML = featured.map((p, i) => {
@@ -53,8 +57,27 @@
   const item = (x) => `<li><h3>${t(x.title)}</h3><div class="meta">${t(x.org)} · ${t(x.dates)}</div>${x.points ? `<ul>${x.points.map((p) => `<li>${t(p)}</li>`).join("")}</ul>` : ""}${note(x.confirm)}</li>`;
   $("exp").innerHTML = window.EXPERIENCE.map(item).join("");
   $("edu").innerHTML = window.EDUCATION.map(item).join("");
-  $("training").innerHTML = window.TRAINING.map(item).join("");
-  $("wins").innerHTML = window.ACHIEVEMENTS.map((a, i) => `<li class="reveal" style="--d:${(i % 3) * 0.07}s"><b>${t(a.title)}</b><span>${t(a.detail)}</span><br>${note(a.confirm)}</li>`).join("");
+  document.querySelectorAll(".items > li").forEach((li, k) => li.style.setProperty("--k", k));
+
+  /* ---------- Achievements ---------- */
+  $("counters").innerHTML = window.COUNTERS.map((c) => `<div><b data-to="${c.value}" data-suffix="${esc(c.suffix || "")}">${c.value}${esc(c.suffix || "")}</b><span>${t(c.label)}</span></div>`).join("");
+  $("comps").innerHTML = window.COMPETITIONS.map((c, k) => `
+    <li class="comp tilt" style="--k:${k}">
+      <span class="medal ${esc(c.medal || "blue")}" aria-hidden="true">${esc(c.rank)}</span>
+      <div>
+        <span class="kind">${t(c.kind)}</span>
+        <h3>${t(c.title)}</h3>
+        <p class="meta">${/^\d/.test(c.rank) ? `<span class="sr">${esc(c.rank)} place. </span>` : ""}${t(c.where)} · ${t(c.year)}</p>
+        ${c.team ? `<p class="team">${t(c.team)}</p>` : ""}
+        ${c.case ? `<a class="go" href="#case-${esc(c.case)}">See the project <span aria-hidden="true">→</span></a>` : ""}
+      </div>
+    </li>`).join("");
+  $("certs").innerHTML = window.TRAINING.map((c, k) => `
+    <li class="cert" style="--k:${k}">
+      <span class="seal" aria-hidden="true">${esc(c.short || c.org[0])}</span>
+      <div><h3>${t(c.title)}</h3><p class="meta">${t(c.org)}</p></div>
+      <time>${t(c.dates)}</time>
+    </li>`).join("");
   $("contact-links").innerHTML = S.links.map((l, i) => `<li><a class="btn ${i ? "ghost" : "primary"}" href="${href(l.url)}">${t(l.label)}${l.text ? `: ${t(l.text)}` : ""}</a></li>`).join("");
   $("year").textContent = new Date().getFullYear();
 
@@ -115,6 +138,83 @@
     const t0 = performance.now(), dur = 1100;
     const step = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
+  }
+
+  /* ---------- Added motion ---------- */
+  // Scroll progress bar
+  const prog = $("progress");
+  const onProg = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.setProperty("--p", h > 0 ? (scrollY / h).toFixed(4) : 0); };
+  addEventListener("scroll", onProg, { passive: true }); addEventListener("resize", onProg); onProg();
+
+  // Count a number up from 0 (keeps any suffix such as +)
+  function tick(el, end, suffix = "", dur = 1200) {
+    if (calm) { el.textContent = end + suffix; return; }
+    const t0 = performance.now();
+    const step = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suffix; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = "0" + suffix; requestAnimationFrame(step);
+  }
+  const once = (el, fn, threshold = 0.35) => {
+    if (!("IntersectionObserver" in window)) return fn();
+    const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold });
+    o.observe(el);
+  };
+  once($("counters"), () => $("counters").querySelectorAll("b").forEach((b, k) => setTimeout(() => tick(b, +b.dataset.to, b.dataset.suffix), k * 120)));
+
+  // The phone in "About" assembles itself, types the name and counts its numbers
+  const build = $("build"), nameEl = $("type-name"), fullName = nameEl.textContent;
+  let buildTimers = [];
+  function runBuild() {
+    buildTimers.forEach(clearTimeout); buildTimers = [];
+    build.classList.remove("go", "done");
+    if (calm) { build.classList.add("go", "done"); return; }
+    nameEl.textContent = ""; nameEl.classList.add("caret");
+    void build.offsetWidth;
+    requestAnimationFrame(() => build.classList.add("go"));
+    [...fullName].forEach((ch, k) => buildTimers.push(setTimeout(() => { nameEl.textContent += ch; }, 950 + k * 55)));
+    buildTimers.push(setTimeout(() => nameEl.classList.remove("caret"), 950 + fullName.length * 55 + 600));
+    build.querySelectorAll("[data-n]").forEach((b, k) => { b.textContent = "0"; buildTimers.push(setTimeout(() => tick(b, +b.dataset.n, "", 900), 1600 + k * 120)); });
+    buildTimers.push(setTimeout(() => build.classList.add("done"), 2700));
+  }
+  once(build, runBuild, 0.3);
+  $("replay").addEventListener("click", runBuild);
+
+  // Competitions / Certificates tabs with a sliding indicator
+  const tabs = [...document.querySelectorAll("#ach-tabs [role=tab]")], ind = document.querySelector(".seg-ind");
+  const moveInd = (b) => { ind.style.setProperty("--l", b.offsetLeft + "px"); ind.style.setProperty("--w", b.offsetWidth + "px"); };
+  function selectTab(b, focus) {
+    tabs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; const panel = $(x.getAttribute("aria-controls")); panel.hidden = !on; panel.classList.remove("show"); });
+    moveInd(b); if (focus) b.focus();
+    const panel = $(b.getAttribute("aria-controls"));
+    requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("show")));
+  }
+  tabs.forEach((b) => b.addEventListener("click", () => selectTab(b)));
+  $("ach-tabs").addEventListener("keydown", (e) => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const i = tabs.indexOf(document.activeElement); selectTab(tabs[(i + 1) % tabs.length], true); });
+  moveInd(tabs[0]); addEventListener("resize", () => moveInd(tabs.find((b) => b.getAttribute("aria-selected") === "true")));
+  once($("panel-comp"), () => $("panel-comp").classList.add("show"), 0.15);
+
+  // 3D tilt on cards, magnetic buttons (mouse only)
+  if (!calm && fine) {
+    document.addEventListener("pointermove", (e) => {
+      const c = e.target.closest && e.target.closest(".tilt, .card");
+      if (!c) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      const max = c.classList.contains("first") ? 3 : 7;
+      c.classList.add("tilting");
+      c.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-6px)`;
+      c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+    document.addEventListener("pointerout", (e) => {
+      const c = e.target.closest && e.target.closest(".tilt, .card");
+      if (c && !c.contains(e.relatedTarget)) { c.classList.remove("tilting"); c.style.transform = ""; }
+    });
+    document.addEventListener("pointermove", (e) => {
+      const b = e.target.closest && e.target.closest(".btn");
+      document.querySelectorAll(".btn.mag").forEach((x) => { if (x !== b) { x.classList.remove("mag"); x.style.transform = ""; } });
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      b.classList.add("mag");
+      b.style.transform = `translate(${((e.clientX - r.left) / r.width - 0.5) * 10}px, ${((e.clientY - r.top) / r.height - 0.5) * 8}px)`;
+    });
   }
 
   /* ---------- Case study ---------- */
