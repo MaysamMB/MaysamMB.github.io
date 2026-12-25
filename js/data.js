@@ -245,7 +245,7 @@ window.PROJECTS = [
       { label: "THE LAST SIGNAL", url: "https://wonderly-last-signal.pages.dev/?lang=en" },
       { label: "STORYVERSE", url: "https://wonderly-storyverse.pages.dev/?lang=en" }
     ],
-    cover: { src: "assets/img/wonderly-home.webp", alt: "Wonderly home page: the words Small doors, big worlds beside a glowing blue door at night", w: 1000, h: 625 },
+    cover: { src: "assets/img/wonderly-cover.webp", alt: "Wonderly home page: the words Small doors, big worlds beside a glowing blue door at night", w: 1000, h: 538 },
     images: [],
     film: {
       src: "assets/video/wonderly-film.mp4", poster: "assets/img/wonderly-film-cover.webp", w: 720, h: 1280,
