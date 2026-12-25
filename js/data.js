@@ -8,6 +8,7 @@
   - order:       lower numbers come first
   - confirm:     text shown in a "To confirm" note while previewing; delete it once checked
   - approval:    text shown when someone else (a company, a team) must agree before you publish
+  - film:        optional video with a poster, shown before the tour in the case study
   - images:      files in assets/img; give every image a real alt text
   - Anything in [square brackets] is a placeholder for you to fill in.
 */
@@ -33,8 +34,9 @@ window.SITE = {
   about: [
     "I'm a Computer Science student at Hebron University working toward a junior Flutter or frontend developer role.",
     "From July to December 2026 I was a Flutter Developer Intern at Co.Te.De Technologies, working on a real team codebase with Riverpod and a Spring Boot backend.",
-    "My latest project is OSTAS Clinic, a booking and management system for a skincare clinic, built on Supabase with Row Level Security and a database rule that makes double booking impossible.",
-    "Before that, I led the backend, security, integration and deployment of Bousla, an AI-assisted learning platform my team built for Educathon 2026. That meant Firebase setup, security rules and their tests, Google sign-in, and getting every release out with the tests passing.",
+    "My latest client project is OSTAS Clinic, a booking and management system for a skincare clinic, built on Supabase with Row Level Security and a database rule that makes double booking impossible.",
+    "I also created Wonderly, a bilingual home for four playable worlds, where I set the ideas and direction and Claude Code writes the code.",
+    "Earlier, I led the backend, security, integration and deployment of Bousla, an AI-assisted learning platform my team built for Educathon 2026. That meant Firebase setup, security rules and their tests, Google sign-in, and getting every release out with the tests passing.",
     "I also build React Native apps with Expo and responsive websites, and I use Claude Code as a development assistant, reviewing everything it writes before it goes in."
   ]
 };
@@ -178,9 +180,102 @@ window.PROJECTS = [
   },
 
   {
-    id: "bousla",
+    id: "wonderly",
     featured: true,
     order: 2,
+    tags: ["web", "ai"],
+    title: "Wonderly",
+    titleAr: "وندرلي",
+    tagline: "A bilingual home for four playable worlds: a 3D universe, a physics lab, a mystery game and interactive stories. All free, all in the browser.",
+    kind: "Personal project · Creative digital brand",
+    year: "2026",
+    role: "Creator & creative director",
+    stack: ["React", "TypeScript", "Three.js", "React Three Fiber", "Rapier", "GSAP", "Tailwind CSS", "Vite", "Web Audio", "Playwright", "Cloudflare Pages", "Claude Code"],
+    problem: [
+      "I wanted one place for ideas that don't fit in a single app: exploring, experimenting, solving and storytelling.",
+      "Each idea needs its own look and rules, but a visitor should feel they are all part of the same brand, in Arabic as much as in English."
+    ],
+    solution: [
+      "A portal with a door to each world. Every world is its own app with its own address, so one can change without touching the others.",
+      "NEBULA is an invented 3D universe. Once the first level is finished, its planets open, each with its own inhabitants, rules and adventure.",
+      "PHYSICS LAB lets you change gravity, drop objects, slow time down and read what the numbers say.",
+      "THE LAST SIGNAL is a mystery game: a research station went silent, and you investigate through its old terminals.",
+      "STORYVERSE holds two branching stories, one for children with Arabic narration and one for adults.",
+      "Everything works in Arabic and English, right to left and left to right."
+    ],
+    contribution: [
+      {
+        heading: "Idea and direction",
+        items: [
+          "Came up with Wonderly and wrote the briefs for the portal and its four worlds.",
+          "Chose the visual identity and kept the portal on it after comparing it with another palette.",
+          "Set the direction of the children's story and chose its narrator's voice."
+        ]
+      },
+      {
+        heading: "Playing, reviewing, deciding",
+        items: [
+          "Reviewed each world and sent it back when something wasn't clear to a first-time player.",
+          "Had NEBULA's invented names replaced with Arabic names that carry a meaning.",
+          "Asked for an Arabic version of THE LAST SIGNAL and a short video that shows how to play it.",
+          "Approved each world before it went public."
+        ]
+      },
+      {
+        heading: "Building with AI",
+        items: [
+          "Directed Claude Code, which wrote the code of the portal and the four worlds from my briefs and feedback."
+        ]
+      }
+    ],
+    results: [
+      { value: "4", label: "worlds live and free to play" },
+      { value: "2", label: "languages throughout: Arabic and English" },
+      { value: "131", label: "lines of Arabic narration in the children's story" }
+    ],
+    notes: [
+      "The code was written by Claude Code under my direction. The ideas, the choices and the final say are mine.",
+      "The children's story is narrated by an AI voice (NVIDIA MagpieTTS).",
+      "Checked in Chrome. The 3D worlds need a browser with WebGL."
+    ],
+    links: [
+      { label: "Visit Wonderly", url: "https://wonderly-exe.pages.dev/?lang=en" },
+      { label: "NEBULA", url: "https://wonderly-nebula.pages.dev/?lang=en" },
+      { label: "PHYSICS LAB", url: "https://wonderly-physics-lab.pages.dev/?lang=en" },
+      { label: "THE LAST SIGNAL", url: "https://wonderly-last-signal.pages.dev/?lang=en" },
+      { label: "STORYVERSE", url: "https://wonderly-storyverse.pages.dev/?lang=en" }
+    ],
+    cover: { src: "assets/img/wonderly-home.webp", alt: "Wonderly home page: the words Small doors, big worlds beside a glowing blue door at night", w: 1000, h: 625 },
+    images: [],
+    film: {
+      src: "assets/video/wonderly-film.mp4", poster: "assets/img/wonderly-film-cover.webp", w: 720, h: 1280,
+      label: "Wonderly teaser film: four doors, one for each world",
+      text: "A 22-second teaser: four doors, four worlds, and one question. Which would you open first?",
+      warning: "Contains fast cuts and flashing lights."
+    },
+    tour: {
+      caption: "The worlds are shown in Arabic here, except THE LAST SIGNAL. Each one also runs in English.",
+      tracks: [
+        { id: "portal", label: "The portal", device: "browser", fit: "top", bg: "#1A1B3D", address: "wonderly-exe.pages.dev", steps: [
+          { src: "assets/img/wonderly-home.webp", w: 1000, h: 625, alt: "Wonderly home page: the words Small doors, big worlds beside a glowing blue door at night", title: "Small doors, big worlds", text: "The home page opens with the brand's door and leads straight to the worlds." },
+          { src: "assets/img/wonderly-worlds.webp", w: 1000, h: 625, alt: "Worlds page with large cards for NEBULA and PHYSICS LAB, each with a button to enter", title: "Pick a world", text: "Each world has its own card, colours and page, and opens at its own address." },
+          { src: "assets/img/wonderly-studio.webp", w: 1000, h: 625, alt: "Studio page titled What we make things with, listing the tools used and what each one made", title: "How it was made", text: "The Studio page lists the tools really used, what each one made and what it costs." }
+        ] },
+        { id: "worlds", label: "The worlds", device: "browser", fit: "top", bg: "#0E0F24", address: "wonderly-exe.pages.dev/worlds", steps: [
+          { src: "assets/img/wonderly-nebula.webp", w: 1000, h: 562, alt: "NEBULA opening screen in Arabic: a ringed planet in a purple sky", title: "NEBULA", text: "An invented universe to explore in 3D, planet by planet." },
+          { src: "assets/img/wonderly-nebula-planet.webp", w: 1000, h: 562, alt: "Inside a NEBULA planet: a small orange submarine meets glowing sea creatures", title: "Inside a planet", text: "On this planet you steer a submarine and speak with its inhabitants in light." },
+          { src: "assets/img/wonderly-physics-lab.webp", w: 1000, h: 625, alt: "PHYSICS LAB in Arabic: a drop test in front of a globe, with controls for gravity and height and a chart of speed", title: "PHYSICS LAB", text: "Drop a steel ball and a feather, change gravity, and compare the readings." },
+          { src: "assets/img/wonderly-last-signal.webp", w: 1000, h: 625, alt: "THE LAST SIGNAL title screen: a red light glowing on a dark monitor", title: "THE LAST SIGNAL", text: "Take the night shift at a station that stopped answering, and find out why." },
+          { src: "assets/img/wonderly-storyverse.webp", w: 900, h: 506, alt: "STORYVERSE: a girl in a yellow coat, a small robot and a woman in a lost property office", title: "STORYVERSE", text: "In The Lost Things Office, a girl has forgotten her name. Your choices lead to different endings." }
+        ] }
+      ]
+    }
+  },
+
+  {
+    id: "bousla",
+    featured: true,
+    order: 3,
     tags: ["mobile", "web", "team", "ai"],
     title: "Bousla",
     titleAr: "بوصلة",
@@ -298,7 +393,7 @@ window.PROJECTS = [
   {
     id: "staff-permissions",
     featured: true,
-    order: 3,
+    order: 4,
     tags: ["mobile", "team"],
     title: "Staff Permissions",
     tagline: "Lets a business owner decide exactly what each employee can see and do in a debt-tracking app, with the server enforcing it.",
@@ -340,7 +435,7 @@ window.PROJECTS = [
   {
     id: "student-schedule",
     featured: true,
-    order: 4,
+    order: 5,
     tags: ["mobile"],
     title: "Student Schedule",
     tagline: "A university schedule app with a daily overview, filters and dark mode.",
@@ -376,7 +471,7 @@ window.PROJECTS = [
   {
     id: "skinaura",
     featured: true,
-    order: 5,
+    order: 6,
     tags: ["web"],
     title: "SkinAura",
     tagline: "A responsive skincare store website with login, a cart and product management.",
@@ -415,7 +510,7 @@ window.PROJECTS = [
   {
     id: "dalil",
     featured: true,
-    order: 6,
+    order: 7,
     tags: ["web", "team", "ai"],
     title: "Dalil",
     titleAr: "دليل",
@@ -475,7 +570,7 @@ window.PROJECTS = [
   {
     id: "todo-app",
     featured: false,
-    order: 7,
+    order: 8,
     tags: ["mobile"],
     title: "To-do app",
     tagline: "Flutter task manager with Riverpod, a REST API through Dio and local storage, deployed to GitHub Pages by GitHub Actions.",
@@ -486,7 +581,7 @@ window.PROJECTS = [
   {
     id: "shop-app",
     featured: false,
-    order: 8,
+    order: 9,
     tags: ["mobile"],
     title: "Shop App (Flutter)",
     tagline: "Fruit and vegetable shop with tabbed categories, quantity controls and a live order summary.",
@@ -497,7 +592,7 @@ window.PROJECTS = [
   {
     id: "hebron-shop",
     featured: false,
-    order: 9,
+    order: 10,
     tags: ["mobile"],
     title: "Hebron Shop (React Native)",
     tagline: "Gadget shop with product cards, a cart in Context API and a live cart badge.",
@@ -508,7 +603,7 @@ window.PROJECTS = [
   {
     id: "athkar",
     featured: false,
-    order: 10,
+    order: 11,
     tags: ["mobile"],
     title: "Morning Athkar",
     tagline: "Arabic morning remembrance app with a tap counter for each dhikr.",

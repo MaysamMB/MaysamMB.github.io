@@ -34,7 +34,7 @@
     <article class="card reveal${i === 0 ? " first" : ""}" data-tags="${esc((p.tags || []).join(" "))}" aria-labelledby="t-${p.id}" style="--d:${(i % 2) * 0.08}s">
       <div class="shots${shots ? "" : " empty"}">${shots || "Screenshots coming soon"}</div>
       <div class="body">
-        ${i === 0 ? '<span class="top-pill">Latest project</span>' : ""}
+        ${i === 0 ? '<span class="top-pill">Latest client project</span>' : ""}
         <h3 id="t-${p.id}">${titleHtml(p)}</h3>
         <div class="meta">${t(p.kind)} · ${t(p.year)}</div>
         <p>${t(p.tagline)}</p>
@@ -236,6 +236,12 @@
     </div>
     ${tour.caption ? `<p class="meta">${t(tour.caption)}</p>` : ""}`;
 
+  const filmHtml = (f) => `
+    <div class="film">
+      <video controls playsinline preload="none" poster="${esc(f.poster)}" width="${f.w}" height="${f.h}" aria-label="${esc(f.label)}"><source src="${esc(f.src)}" type="video/mp4"></video>
+      <div><p>${t(f.text)}</p>${f.warning ? `<p class="meta">${t(f.warning)}</p>` : ""}</div>
+    </div>`;
+
   function initTour(tour) {
     const root = $("tour"), screen = $("screen"), list = $("steps"), count = $("tour-count");
     let tr = 0, at = 0, stopped = calm, seen = false, hold = false;
@@ -330,6 +336,7 @@
         </div>
         ${section("My contribution", `<div class="contrib">${p.contribution.map((c, k) => `<details${k < 2 ? " open" : ""}><summary>${t(c.heading)}<small>${c.items.length}</small></summary><ul>${c.items.map((x) => `<li>${t(x)}</li>`).join("")}</ul></details>`).join("")}</div>`)}
         ${section("Technologies", chips(p.stack))}
+        ${p.film ? section("Watch the film", filmHtml(p.film)) : ""}
         ${p.tour ? section("App tour", tourHtml(p.tour), "tour-sec") : section("Screenshots", gallery + note(p.imageNote))}
         ${p.notes && p.notes.length ? section("Good to know", `<div class="notes"><ul>${p.notes.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div>`) : ""}
         <nav class="prevnext reveal" aria-label="More case studies">
